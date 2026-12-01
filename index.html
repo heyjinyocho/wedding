@@ -18,8 +18,8 @@
   letter.html — posyletter 샘플(/w/4b2cdaa970cef3ad10ab) 레이아웃을 그대로 따라 만든 청첩장. 사진만 우리 것. index.html은 별도로 유지.
   치수는 샘플에서 잰 값: 폭 430, 커버 = 화면 높이, 섹션 제목 14px/700, 본문 12px, 라벨 12px 자간 3px, 선 1px 흰색 45%, 알약 버튼 흰색 60% 테두리.
   샘플 순서: 타자기 → 커버(흐린 배경+손글씨+3:2 사진) → 일시·장소 → 장식 → 달력 → 오시는 길(ADDRESS/MAP/ACCESS) → 참석 여부 확인
-            → 우리의 순간(샘플은 음악 플레이어 자리 → 우리 사진) → 마음 전하실 곳 → 안내사항(탭) → 손글씨 방명록(엽서) → 장식 → KAKAO|LINK
-  샘플에서 뺀 것: 게스트 스냅(별도 QR로 안내), 꽃다발·꽃 배경 그림(남의 그림), 음악, 주차 탭(사용자가 전에 뺌)
+            → OUR MOMENTS(포토북: 큰 사진+썸네일 좌우 스크롤) → 마음 전하실 곳 → 안내사항(탭) → 손글씨 방명록(엽서) → 장식 → KAKAO|LINK
+  샘플에서 뺀 것: 꽃다발·꽃 배경 그림(남의 그림), 음악, 주차 탭(사용자가 전에 뺌)
 -->
 <style>
   :root{
@@ -121,6 +121,12 @@
   .cal-title{text-align:center}
   .cal-sub{display:block;margin-top:8px;font-family:'Gowun Batang',serif;font-size:15px;font-weight:400;letter-spacing:.5px}
   .dday{margin-top:22px;font-size:21px;font-weight:700}
+  /* 초 단위 카운트다운 (참고 이미지: 큰 숫자 + 흐린 쌍점 + 자간 넓은 작은 라벨) */
+  .cd{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin-top:22px}
+  .cd div{min-width:58px;display:flex;flex-direction:column;align-items:center}
+  .cd b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .cd span{margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,.6);padding-left:3px}
+  .cd i{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.6;color:rgba(255,255,255,.4)}
 
   /* ── 오시는 길 (달력 아래 ~140) ── */
   .way{padding-top:140px}
@@ -161,13 +167,29 @@
   /* ── 참석 여부 확인 (~120) ── */
   .rsvp-sec{padding-top:118px}
   .rsvp-sec .pill{margin-top:56px}
-  /* ── 우리의 순간 (샘플의 음악 플레이어 자리 → 우리 사진) ── */
+  /* ── 게스트 스냅 ── */
+  .snap-sec{padding-top:120px}
+  .snap-form{display:flex;flex-direction:column;gap:12px;text-align:left}
+  .snap-form #snapName{width:100%;font:inherit;font-size:16px;color:#333;background:#fff;border:1px solid var(--box-line);border-radius:8px;padding:12px 14px}
+  .snap-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;border:1.5px dashed #A9B79A;border-radius:10px;background:#FBFCF8;color:#5C6D49;font-weight:700;cursor:pointer;text-align:center}
+  .snap-pick small{font-weight:400;font-size:14px;color:#66655E}
+  .snap-preview{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .snap-preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+  .snap-preview .more{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:4px;background:#EDF1E7;color:#5C6D49;font-size:14px}
+  .snap-bar{height:6px;border-radius:3px;background:#E4E0D2;overflow:hidden}
+  .snap-bar i{display:block;height:100%;width:0;background:#63744F;transition:width .25s}
+  .snap-note{font-size:14px;color:#66655E;text-align:center}
+  /* ── Our Moments: 포토북 (큰 사진 + 좌우 스크롤 썸네일) ── */
   .moments{padding-top:120px}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 -2px}
-  .gallery .item{aspect-ratio:2/3;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.08)}
-  .gallery .item img{width:100%;height:100%;object-fit:cover;display:block}
-  .gallery.folded .item:nth-child(n+7){display:none}
-  .gal-more{margin-top:28px}
+  .h2-en{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;letter-spacing:.08em}
+  .pb-main{width:76%;margin:0 auto;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.08);touch-action:pan-y}
+  .pb-main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s ease}
+  .pb-main img.fade{opacity:0}
+  .pb-thumbs{display:flex;gap:7px;overflow-x:auto;margin:30px -20px 0;padding:0 20px 4px 12%;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pb-thumbs::-webkit-scrollbar{display:none}
+  .pb-thumbs .item{flex:0 0 58px;height:58px;overflow:hidden;cursor:pointer;scroll-snap-align:start;opacity:.55;transition:opacity .2s;outline:1px solid transparent;outline-offset:2px}
+  .pb-thumbs .item.on{opacity:1;outline-color:rgba(255,255,255,.8)}
+  .pb-thumbs .item img{width:100%;height:100%;object-fit:cover;display:block}
   .lightbox{position:fixed;inset:0;background:rgba(20,26,18,.94);display:none;align-items:center;justify-content:center;z-index:80}
   .lightbox.on{display:flex}
   .lightbox img{max-width:100%;max-height:82vh}
@@ -186,14 +208,16 @@
   .acc + .acc{margin-top:0}
   .acc .body{padding:0 0 6px}
   .pc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.15)}
-  .pc-copy{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:#fff;cursor:pointer}
+  .pc-copy{flex:1;min-width:0;text-align:left;color:#fff}
   .pc-copy .who{display:flex;align-items:center;gap:5px}
   .pc-copy .who svg{width:13px;height:13px;color:rgba(255,255,255,.7)}
   .pc-copy .who small{color:rgba(255,255,255,.72);font-size:15px}
   .pc-copy .num{display:block;margin-top:2px}
   .pc-copy .todo{font-size:15px}
-  .kk-btn{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:0;background:#FEE500;display:flex;align-items:center;justify-content:center;cursor:pointer}
-  .kk-btn svg{width:14px;height:14px;fill:#191919}
+  /* 계좌 복사 버튼 (누르면 숫자만 클립보드로) */
+  .cp-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;font-size:13px;letter-spacing:.5px;cursor:pointer}
+  .cp-btn svg{width:13px;height:13px}
+  .cp-btn:active{background:rgba(255,255,255,.12)}
 
   /* ── 안내사항 (탭) ── */
   .notice{padding-top:120px}
@@ -495,6 +519,12 @@
     <p class="cal-title">2027. 6. 5.<span class="cal-sub">토요일 11:30</span></p>
     <table class="cal"><thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead><tbody id="calBody"></tbody></table>
     <p class="dday" id="dday"></p>
+    <div class="cd" id="countdown" aria-label="예식까지 남은 시간">
+      <div><b id="cdD">0</b><span>DAYS</span></div><i>:</i>
+      <div><b id="cdH">00</b><span>HOURS</span></div><i>:</i>
+      <div><b id="cdM">00</b><span>MINS</span></div><i>:</i>
+      <div><b id="cdS">00</b><span>SECS</span></div>
+    </div>
   </section>
 
   <section class="way">
@@ -626,15 +656,38 @@
     </div>
   </section>
 
+  <!-- 게스트 스냅: 하객이 찍은 사진 → 구글 드라이브 '게스트 스냅' 폴더 (같은 Apps Script 주소) -->
+  <section class="snap-sec">
+    <h2>게스트 스냅</h2>
+    <p class="lead">신랑•신부에게 카메라에 담긴<br>오늘의 장면을 나눠주세요.</p>
+    <button class="pill" type="button" id="snapOpen" style="margin-top:34px">사진 올리기</button>
+    <div class="gb-modal" id="snapModal" role="dialog" aria-modal="true" aria-labelledby="snapTitle" hidden>
+      <div class="gb-sheet">
+        <div class="gb-sheet-head"><h3 id="snapTitle">사진 올리기</h3><button type="button" class="gb-x" data-close aria-label="닫기"></button></div>
+        <div class="snap-form">
+          <input id="snapName" maxlength="20" placeholder="보내는 분 (선택)" autocomplete="name">
+          <label class="snap-pick" for="snapFiles"><span id="snapPickText">사진 선택하기</span><small>여러 장 한 번에 고를 수 있어요</small></label>
+          <input id="snapFiles" type="file" accept="image/*" multiple hidden>
+          <div class="snap-preview" id="snapPreview"></div>
+          <div class="snap-bar" id="snapBar" hidden><i id="snapFill"></i></div>
+          <button class="btn fill" type="button" id="snapSend" disabled>올리기</button>
+          <p class="snap-note">보내주신 사진은 신랑·신부만 볼 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="moments">
-    <h2>우리의 순간</h2>
-    <div class="gallery" id="gallery"></div>
-    <button class="pill gal-more" type="button" id="galMore" hidden><span>더보기</span></button>
+    <h2 class="h2-en">OUR MOMENTS</h2>
+    <!-- 포토북: 큰 사진 1장(좌우로 밀어 넘김, 누르면 크게) + 아래 작은 사진 줄(좌우 스크롤, 누르면 위 사진 바뀜) -->
+    <div class="pb-main" id="pbMain"><img id="pbImg" alt="웨딩 사진" draggable="false"></div>
+    <div class="pb-thumbs" id="gallery" aria-label="사진 목록 (좌우로 넘겨 보기)"></div>
   </section>
 
   <section class="account">
     <h2>마음 전하실 곳</h2>
-    <p class="lead">멀리서 마음을 전하고 싶으신 분들께 계좌번호를 안내드립니다.</p>
+    <p class="lead">저희의 새로운 시작을 축복해 주시는<br>마음만으로도 충분히 감사드립니다.</p>
+    <p class="lead" style="margin-top:14px">혹여 마음을 전하고 싶으신 분들을 위해<br>계좌 정보를 함께 기재합니다.</p>
     <div style="margin-top:36px">
       <details class="acc"><summary>신랑측 계좌번호</summary><div class="body" id="accGroom"></div></details>
       <details class="acc"><summary>신부측 계좌번호</summary><div class="body" id="accBride"></div></details>
@@ -824,6 +877,20 @@ async function copy(text){
   const diff=Math.round((new Date(y,m,day)-today)/86400000);
   $('#dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':'';
 })();
+/* 카운트다운: 예식 시각(한국 시간 2027-06-05 11:30)까지 1초마다 */
+(function(){
+  const target=Date.UTC(2027,5,5,2,30);   // = 한국 11:30 (해외에서 열어도 같은 시각 기준)
+  const el=$('#countdown');if(!el)return;
+  const z=n=>String(n).padStart(2,'0');
+  const tick=()=>{
+    let t=Math.max(0,Math.ceil((target-Date.now())/1000));
+    if(t===0){el.hidden=true;return;}
+    const d=Math.floor(t/86400);t%=86400;
+    $('#cdD').textContent=d;$('#cdH').textContent=z(Math.floor(t/3600));$('#cdM').textContent=z(Math.floor(t%3600/60));$('#cdS').textContent=z(t%60);
+    setTimeout(tick,1000-Date.now()%1000);
+  };
+  tick();
+})();
 /* 오시는 길 */
 (function(){
   const V=CONFIG.venue,enc=encodeURIComponent;
@@ -835,31 +902,80 @@ async function copy(text){
     t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));panels.forEach((p,i)=>p.hidden=i!==+b.dataset.t);});
   });
 })();
-/* 갤러리 + 라이트박스 */
+/* 게스트 스냅: 사진 → Apps Script → 구글 드라이브 폴더 (한 장씩 차례로) */
 (function(){
-  const g=$('#gallery');
-  if(!CONFIG.gallery.length){
-    for(let i=0;i<CONFIG.galleryPlaceholderCount;i++){g.insertAdjacentHTML('beforeend','<div class="item ph">[입력 필요]</div>');}
-    return;
-  }
-  CONFIG.gallery.forEach((src,i)=>g.insertAdjacentHTML('beforeend','<div class="item'+(i===0&&CONFIG.gallery.length%3===1?' wide':'')+'" data-i="'+i+'"><img src="'+src+'" alt="웨딩 사진 '+(i+1)+'" loading="lazy" decoding="async"></div>'));
-  // 처음엔 6장만, '더보기'로 펼치고 '접기'로 다시 접음
-  const SHOW=6,more=$('#galMore');
-  if(CONFIG.gallery.length>SHOW){
-    more.hidden=false;g.classList.add('folded');
-    more.onclick=()=>{
-      const folded=g.classList.toggle('folded');
-      more.classList.toggle('open',!folded);more.querySelector('span').textContent=folded?'더보기':'접기';
-      if(folded)g.scrollIntoView({block:'start',behavior:'smooth'});
-    };
-  }
-  const lb=$('#lightbox'),img=lb.querySelector('img');let cur=0;
-  const show=i=>{cur=(i+CONFIG.gallery.length)%CONFIG.gallery.length;img.src=CONFIG.gallery[cur];lb.classList.add('on');};
-  g.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)show(+it.dataset.i);});
-  lb.querySelector('.lb-close').onclick=()=>lb.classList.remove('on');
-  lb.querySelector('.lb-prev').onclick=()=>show(cur-1);
-  lb.querySelector('.lb-next').onclick=()=>show(cur+1);
-  lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on');});
+  const API=CONFIG.rsvpSheetUrl,m=$('#snapModal');if(!m)return;
+  const input=$('#snapFiles'),send=$('#snapSend'),prev=$('#snapPreview'),bar=$('#snapBar'),fill=$('#snapFill');
+  let files=[];
+  const open=()=>{m.hidden=false;document.body.style.overflow='hidden';};
+  const close=()=>{if(send.dataset.busy)return;m.hidden=true;document.body.style.overflow='';};
+  $('#snapOpen').onclick=open;
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))close();});
+  input.onchange=()=>{
+    files=[...input.files].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name)).slice(0,30);
+    if(input.files.length>30)toast('한 번에 30장까지 올릴 수 있어요');
+    $('#snapPickText').textContent=files.length?files.length+'장 선택됨 (다시 고르기)':'사진 선택하기';
+    prev.innerHTML=files.slice(0,9).map(f=>'<img src="'+URL.createObjectURL(f)+'" alt="">').join('')+(files.length>9?'<div class="more">+'+(files.length-9)+'</div>':'');
+    send.disabled=!files.length;
+  };
+  // 너무 큰 사진(8MB 넘음)은 긴 변 3000px JPEG로 줄여서 보냄. 나머지는 원본 그대로
+  const toBase64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b);});
+  const prepare=async f=>{
+    if(f.size<=8*1024*1024||!/^image\/(jpeg|png|webp)$/.test(f.type))return {blob:f,mime:f.type||'image/heic',name:f.name};
+    try{
+      const bmp=await createImageBitmap(f),k=Math.min(1,3000/Math.max(bmp.width,bmp.height));
+      const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return {blob,mime:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'};
+    }catch(e){return {blob:f,mime:f.type,name:f.name};}
+  };
+  send.onclick=async()=>{
+    if(!files.length||send.dataset.busy)return;
+    if(!API){toast('아직 연결되지 않았습니다');return;}
+    send.dataset.busy='1';send.disabled=true;bar.hidden=false;fill.style.width='0';
+    const name=$('#snapName').value.trim();let ok=0,fail=0;
+    for(let i=0;i<files.length;i++){
+      send.textContent='올리는 중… '+(i+1)+' / '+files.length;
+      try{
+        const p=await prepare(files[i]);
+        const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({kind:'snap',name,filename:p.name,mime:p.mime,data:await toBase64(p.blob)})});
+        const j=await r.json();j.ok?ok++:fail++;
+      }catch(e){fail++;}
+      fill.style.width=((i+1)/files.length*100)+'%';
+    }
+    delete send.dataset.busy;send.textContent='올리기';bar.hidden=true;
+    if(ok){if(typeof confetti==='function')confetti();toast(ok+'장 보내주셔서 감사합니다!'+(fail?' ('+fail+'장 실패)':''));
+      files=[];input.value='';prev.innerHTML='';$('#snapPickText').textContent='사진 선택하기';close();}
+    else{send.disabled=false;toast('올리지 못했습니다. 잠시 후 다시 시도해주세요');}
+  };
+})();
+
+/* Our Moments 포토북 + 라이트박스 */
+(function(){
+  const g=$('#gallery'),main=$('#pbMain'),big=$('#pbImg'),L=CONFIG.gallery,n=L.length;
+  if(!n){main.hidden=true;return;}
+  L.forEach((src,i)=>g.insertAdjacentHTML('beforeend','<div class="item" data-i="'+i+'"><img src="'+src+'" alt="웨딩 사진 '+(i+1)+'" loading="lazy" decoding="async" draggable="false"></div>'));
+  const items=[...g.children];let cur=-1;
+  const pick=(i,instant)=>{
+    i=(i+n)%n;if(i===cur)return;cur=i;
+    items.forEach((t,k)=>t.classList.toggle('on',k===i));
+    if(instant){big.src=L[i];}else{big.classList.add('fade');setTimeout(()=>{big.src=L[i];big.onload=()=>big.classList.remove('fade');},180);}
+    const t=items[i],l=t.offsetLeft-g.clientWidth/2+t.offsetWidth/2;g.scrollTo({left:l,behavior:instant?'auto':'smooth'});   // 고른 사진을 줄 가운데로
+  };
+  pick(0,true);
+  g.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)pick(+it.dataset.i);});
+  // 큰 사진: 좌우로 밀면 이전/다음, 그냥 누르면 크게 보기
+  let x0=null,y0=0;
+  main.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  main.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){pick(cur+(dx<0?1:-1));main._swiped=true;setTimeout(()=>main._swiped=false,350);}});
+  const lb=$('#lightbox'),img=lb.querySelector('img');let lc=0;
+  const show=i=>{lc=(i+n)%n;img.src=L[lc];lb.classList.add('on');};
+  main.addEventListener('click',()=>{if(!main._swiped)show(cur);});
+  lb.querySelector('.lb-close').onclick=()=>{lb.classList.remove('on');pick(lc);};
+  lb.querySelector('.lb-prev').onclick=()=>show(lc-1);
+  lb.querySelector('.lb-next').onclick=()=>show(lc+1);
+  lb.addEventListener('click',e=>{if(e.target===lb){lb.classList.remove('on');pick(lc);}});
 })();
 
 
@@ -867,31 +983,14 @@ async function copy(text){
 (function(){
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icCopy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>';
-  const icTalk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.65 1.74 4.97 4.37 6.3l-.9 3.3c-.08.3.26.54.52.37l3.93-2.6c.51.06 1.04.1 1.58.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg>';
-  let i=0;const all=[];
   const card=p=>{
-    const num=String(p.account||'').replace(/\D/g,''),k=i++;all[k]=p;
+    const num=String(p.account||'').replace(/\D/g,'');
     const line=num?esc(p.bank)+' '+esc(p.account)+(p.holder?' <span>('+esc(p.holder)+')</span>':''):'<span class="todo">[입력 필요] 은행 · 계좌</span>';
-    return '<div class="pc-row"><button class="pc-copy" type="button" data-copy="'+num+'" data-copy-label="계좌번호" aria-label="'+esc(p.name)+' 계좌번호 복사">'+
-      '<span class="who">'+icCopy+'<small>'+esc(p.role)+'</small><b>'+esc(p.name)+'</b></span><span class="num">'+line+'</span></button>'+
-      '<button class="kk-btn" type="button" data-kk="'+k+'" aria-label="'+esc(p.name)+' 계좌를 카카오톡으로 보내기">'+icTalk+'</button></div>';
+    return '<div class="pc-row"><div class="pc-copy"><span class="who"><small>'+esc(p.role)+'</small><b>'+esc(p.name)+'</b></span><span class="num">'+line+'</span></div>'+
+      '<button class="cp-btn" type="button" data-copy="'+num+'" data-copy-label="계좌번호" aria-label="'+esc(p.name)+' 계좌번호 복사">'+icCopy+'복사</button></div>';
   };
   const C=CONFIG.contacts||{};
   [['#accGroom',C.groom],['#accBride',C.bride]].forEach(([id,list])=>{const el=$(id);if(el&&list)el.innerHTML=list.map(card).join('');});
-  // 카톡 버튼: 계좌 정보를 카카오톡 메시지로 보내기 (받은 사람은 메시지에서 계좌를 길게 눌러 복사)
-  document.addEventListener('click',async e=>{
-    const b=e.target.closest('[data-kk]');if(!b)return;
-    const p=all[+b.dataset.kk];
-    if(!String(p.account||'').replace(/\D/g,'')){toast('계좌번호가 아직 입력되지 않았습니다');return;}
-    const url=CONFIG.shareUrl||location.href;
-    const text='[박덕재 ♥ 조예진 마음 전하실 곳]\n'+p.role+' '+p.name+'\n'+p.bank+' '+p.account+(p.holder?'\n예금주 '+p.holder:'');
-    if(!CONFIG.kakaoKey){await copy(text);return;}
-    try{
-      const K=await loadKakao();
-      if(!K.isInitialized())K.init(CONFIG.kakaoKey);
-      K.Share.sendDefault({objectType:'text',text,link:{mobileWebUrl:url,webUrl:url},buttonTitle:'청첩장 보기'});
-    }catch(err){await copy(text);toast('카카오톡을 불러오지 못해 계좌 정보를 복사했어요');}
-  });
 })();
 
 
