@@ -56,13 +56,13 @@
     font-family:'Homemade Apple',cursive;font-size:20px;color:#2E3A2A;opacity:0;animation:twIn .8s ease .1s forwards}
   @keyframes twIn{to{opacity:1}}
   .tw-stage{--W:min(100vw,430px);position:absolute;left:50%;bottom:0;top:0;width:var(--W);transform:translateX(-50%)}
-  /* 타자기 = 사용자 이미지(1705×922, 투명 배경, 실제 그림 x 58~1607). 그림 전체가 화면 폭의 97%에 쏙 들어가게(양옆 안 잘림)
-     폭 = 화면×1.0677, 그림 중심을 화면 중심에 맞추려고 오른쪽으로 1.25% 이동. 검은 롤러(x 291~1454)는 화면 중심보다 2.5% 오른쪽 */
-  .tw-machine{position:absolute;left:50%;bottom:0;width:calc(var(--W) * 1.0677);max-width:none;height:auto;display:block;z-index:2;transform:translateX(calc(-50% + var(--W) * .0125));
+  /* 타자기 = 사용자 이미지(1705×922, 투명 배경, 실제 그림 x 58~1607). 그림 전체가 화면 폭의 90%(양옆 5%씩 여유, 카톡 인앱브라우저에서도 안 잘림)
+     폭 = 화면×0.9906, 그림 중심을 화면 중심에 맞추려고 오른쪽으로 1.16% 이동. 검은 롤러(x 291~1454)는 화면 중심보다 2.3% 오른쪽, 폭 67.6% */
+  .tw-machine{position:absolute;left:50%;bottom:0;width:calc(var(--W) * .9906);max-width:none;height:auto;display:block;z-index:2;transform:translateX(calc(-50% + var(--W) * .0116));
     filter:drop-shadow(0 -6px 18px rgba(60,70,40,.16));transition:transform .65s cubic-bezier(.5,0,.75,0);pointer-events:none;user-select:none}
   /* 종이가 보이는 창: 화면 위 ~ 롤러 가운데까지 */
-  .tw-window{position:absolute;left:0;right:0;top:0;bottom:calc(var(--W) * 1.0677 * 922 / 1705 * (1 - 128 / 922));overflow:hidden;z-index:1}   /* 아래 끝 = 롤러 가운데(이미지 y 122/922) */
-  .tw-paper{--pw:70%;position:absolute;left:calc(50% + 2.5%);top:100%;width:var(--pw);margin-left:calc(var(--pw) / -2);
+  .tw-window{position:absolute;left:0;right:0;top:0;bottom:calc(var(--W) * .9906 * 922 / 1705 * (1 - 128 / 922));overflow:hidden;z-index:1}   /* 아래 끝 = 롤러 가운데(이미지 y 122/922) */
+  .tw-paper{--pw:64%;position:absolute;left:calc(50% + 2.3%);top:100%;width:var(--pw);margin-left:calc(var(--pw) / -2);
     background:#FFFEF9;box-shadow:0 1px 2px rgba(40,40,20,.08),0 8px 24px rgba(40,40,20,.10);padding:14px 4.5% 0;will-change:transform}
   .tw-paper.hit{animation:twHit .09s ease}
   @keyframes twHit{50%{margin-top:1px}}
@@ -77,7 +77,7 @@
     box-shadow:0 2px 10px rgba(0,0,0,.15);transition:opacity .3s ease}
   /* 나갈 때: 타자기가 아래로 빠지고 → 화면이 서서히 걷힘 */
   .tw.s-exit{opacity:0;pointer-events:none}
-  .tw.s-exit .tw-machine{transform:translate(calc(-50% + var(--W) * .0125),105%)}
+  .tw.s-exit .tw-machine{transform:translate(calc(-50% + var(--W) * .0116),105%)}
   .tw.s-exit .tw-skip{opacity:0}
   .tw.s-exit .tw-paper{transition:opacity .35s ease;opacity:0}
   .tw.s-exit .tw-script{transition:opacity .3s;opacity:0}
@@ -404,6 +404,7 @@
 
   .gb-sheet,.toast{--text:#333;--ink:#1A1A1A;--muted:#66655E;--accent:#899B76;--accent-text:#5C6D49;--accent-strong:#63744F;--line:#E4E0D2;
     --box-line:#D3DBC8;--box-head:#EDF1E7;--box-bg:#FBFCF8;--box-shadow:0 1px 2px rgba(45,45,30,.05),0 4px 12px rgba(45,45,30,.06);--fs:16px;color:var(--text);font-size:16px}
+  .toast{color:#fff;font-size:15px;line-height:1.5}   /* 위 묶음 규칙이 글씨를 배경과 같은 #333으로 덮어서 안 보이던 문제 */
   .gb-sheet{background:#F7F5ED}
   .rsvp-open{display:none}
   /* ── 참석 의사 창 (posy 템플릿 RSVP 모양) ── */
@@ -858,7 +859,7 @@ async function copy(text){
     const top=probe.offsetHeight+16;                         // 노치/상단바 + 여유
     const room=win.clientHeight-top;
     const saved=lines.map(l=>l.textContent);lines.forEach(l=>l.textContent=l.dataset.text);   // 다 찍힌 상태로 재기
-    let pw=70;                                               // 롤러 폭(화면의 ~73%)보다 살짝 좁게
+    let pw=64;                                               // 롤러 폭(화면의 ~73%)보다 살짝 좁게
     for(let k=0;k<6;k++){
       paper.style.setProperty('--pw',pw+'%');fitText();
       const h=paper.offsetHeight;if(h<=room)break;
