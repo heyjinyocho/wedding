@@ -56,12 +56,13 @@
     font-family:'Homemade Apple',cursive;font-size:20px;color:#2E3A2A;opacity:0;animation:twIn .8s ease .1s forwards}
   @keyframes twIn{to{opacity:1}}
   .tw-stage{--W:min(100vw,430px);position:absolute;left:50%;bottom:0;top:0;width:var(--W);transform:translateX(-50%)}
-  /* 타자기 = 사용자 이미지(1705×922, 투명 배경). 화면 폭의 1.2배로 가운데 → 검은 롤러(이미지 x 315~1430)가 화면의 약 79% */
-  .tw-machine{position:absolute;left:50%;bottom:0;width:calc(var(--W) * 1.2);max-width:none;height:auto;display:block;z-index:2;transform:translateX(-50%);
+  /* 타자기 = 사용자 이미지(1705×922, 투명 배경, 실제 그림 x 58~1607). 그림 전체가 화면 폭의 97%에 쏙 들어가게(양옆 안 잘림)
+     폭 = 화면×1.0677, 그림 중심을 화면 중심에 맞추려고 오른쪽으로 1.25% 이동. 검은 롤러(x 291~1454)는 화면 중심보다 2.5% 오른쪽 */
+  .tw-machine{position:absolute;left:50%;bottom:0;width:calc(var(--W) * 1.0677);max-width:none;height:auto;display:block;z-index:2;transform:translateX(calc(-50% + var(--W) * .0125));
     filter:drop-shadow(0 -6px 18px rgba(60,70,40,.16));transition:transform .65s cubic-bezier(.5,0,.75,0);pointer-events:none;user-select:none}
   /* 종이가 보이는 창: 화면 위 ~ 롤러 가운데까지 */
-  .tw-window{position:absolute;left:0;right:0;top:0;bottom:calc(var(--W) * 1.2 * 922 / 1705 * (1 - 122 / 922));overflow:hidden;z-index:1}   /* 아래 끝 = 롤러 가운데(이미지 y 122/922) */
-  .tw-paper{--pw:76%;position:absolute;left:50%;top:100%;width:var(--pw);margin-left:calc(var(--pw) / -2);
+  .tw-window{position:absolute;left:0;right:0;top:0;bottom:calc(var(--W) * 1.0677 * 922 / 1705 * (1 - 128 / 922));overflow:hidden;z-index:1}   /* 아래 끝 = 롤러 가운데(이미지 y 122/922) */
+  .tw-paper{--pw:70%;position:absolute;left:calc(50% + 2.5%);top:100%;width:var(--pw);margin-left:calc(var(--pw) / -2);
     background:#FFFEF9;box-shadow:0 1px 2px rgba(40,40,20,.08),0 8px 24px rgba(40,40,20,.10);padding:14px 4.5% 0;will-change:transform}
   .tw-paper.hit{animation:twHit .09s ease}
   @keyframes twHit{50%{margin-top:1px}}
@@ -76,7 +77,7 @@
     box-shadow:0 2px 10px rgba(0,0,0,.15);transition:opacity .3s ease}
   /* 나갈 때: 타자기가 아래로 빠지고 → 화면이 서서히 걷힘 */
   .tw.s-exit{opacity:0;pointer-events:none}
-  .tw.s-exit .tw-machine{transform:translate(-50%,105%)}
+  .tw.s-exit .tw-machine{transform:translate(calc(-50% + var(--W) * .0125),105%)}
   .tw.s-exit .tw-skip{opacity:0}
   .tw.s-exit .tw-paper{transition:opacity .35s ease;opacity:0}
   .tw.s-exit .tw-script{transition:opacity .3s;opacity:0}
@@ -165,6 +166,20 @@
   /* ── 참석 여부 확인 (~120) ── */
   .rsvp-sec{padding-top:118px}
   .rsvp-sec .pill{margin-top:56px}
+  /* ACCESS: 노선마다 한 줄 (배지 | 이름 | 설명, 넘치면 … ) */
+  .acc-lines li{display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;font-size:16px;line-height:1.5}
+  .acc-lines li + li{margin-top:9px}
+  .acc-lines li .ln,.acc-lines li .bt{flex-shrink:0;margin:0}
+  .acc-lines li b{flex-shrink:0;font-weight:700}
+  .acc-lines li em{font-style:normal;color:rgba(255,255,255,.72);font-size:14px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  /* 자차 */
+  .acc-car{text-align:left}
+  .acc-car .car-name{font-size:16px;font-weight:700}
+  .acc-car .car-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:16px}
+  .cp-btn2{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+  .cp-btn2 svg{width:13px;height:13px}
+  .cp-btn2:active{background:rgba(255,255,255,.12)}
+  .acc-car .car-note{margin-top:10px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.72)}
   /* ── 신랑 신부 소개: 사진 엇갈림(신부 쪽이 아래로 내려감) ── */
   .couple-sec{padding-top:120px}
   .cp-parents p{font-size:16px;line-height:2}
@@ -188,6 +203,7 @@
   .cp-list li span{display:inline-block;white-space:nowrap}   /* 뜻 단위로만 줄바꿈 */
   @media (max-width:350px){.cp-head,.cp-txt,.cp-list li{font-size:14px}}
   /* ── 게스트 스냅 ── */
+  .rsvp-lead .nw{white-space:nowrap}
   .snap-sec{padding-top:120px}
   .snap-lead{font-weight:700}
   .snap-ask{margin-top:22px}
@@ -492,16 +508,11 @@
       <p>많은 날을 함께하며<br>서로에게 가장 편안한 쉼이 되고,<br>가장 든든한 힘이 되겠습니다.</p>
       <p>저희에게 오래도록 기억될 이 날,<br>따뜻한 마음을 나누어 주신<br>소중한 분들과 함께할 수 있다면<br>더없이 기쁘겠습니다.</p>
     </div>
-    <div class="parents">
-      <p>박효성 · 장성희의 아들</p>
-      <p>조규출 · 김재희의 딸</p>
-    </div>
   </section>
 
   <section class="calendar">
     <p class="cal-title">2027. 6. 5.<span class="cal-sub">토요일 11:30</span></p>
     <table class="cal"><thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead><tbody id="calBody"></tbody></table>
-    <p class="dday" id="dday"></p>
     <div class="cd" id="countdown" aria-label="예식까지 남은 시간">
       <div><b id="cdD">0</b><span>DAYS</span></div><i>:</i>
       <div><b id="cdH">00</b><span>HOURS</span></div><i>:</i>
@@ -585,16 +596,25 @@
       </div>
       <div class="info-block last">
         <div class="info-h">ACCESS</div>
-        <div class="tabs" data-tabs="access"><button type="button" class="on" data-t="0">지하철</button><button type="button" data-t="1">버스</button></div>
-        <div class="tab-body" data-panel="access">
-          <ul><li><span class="ln ln-sl">신림선</span>보라매병원(전문건설회관)역 2번 출구 83m, 도보&nbsp;2분</li>
-            <li><span class="ln ln-7">7</span>보라매역 → 신림선 2정거장 &nbsp;<span class="ln ln-2">2</span>신림역 → 2정거장</li>
-            <li><span class="ln ln-1">1</span>대방역 → 신림선 4정거장</li></ul>
+        <div class="tabs" data-tabs="access"><button type="button" class="on" data-t="0">지하철</button><button type="button" data-t="1">버스</button><button type="button" data-t="2">자차</button></div>
+        <div class="tab-body acc-lines" data-panel="access">
+          <ul><li><span class="ln ln-sl">신림선</span><b>보라매병원역</b><em>2번 출구 · 도보 2분</em></li>
+            <li><span class="ln ln-7">7</span><b>보라매역</b><em>신림선 환승 · 2정거장</em></li>
+            <li><span class="ln ln-2">2</span><b>신림역</b><em>신림선 환승 · 2정거장</em></li>
+            <li><span class="ln ln-1">1</span><b>대방역</b><em>신림선 환승 · 4정거장</em></li></ul>
         </div>
-        <div class="tab-body" data-panel="access" hidden>
-          <ul><li>전문건설회관.보라매병원 (건물 앞) &nbsp;<span class="bt bt-m">마을</span>동작05-1</li>
-            <li>서울특별시보라매병원 정류장 일대</li>
-            <li><span class="bt bt-g">간선</span>153 &nbsp;<span class="bt bt-j">지선</span>5516, 5525 &nbsp;<span class="bt bt-m">마을</span>동작05, 동작05-1</li></ul>
+        <div class="tab-body acc-lines" data-panel="access" hidden>
+          <ul><li><span class="bt bt-m">마을</span><b>동작05-1</b><em>전문건설회관.보라매병원 (건물 앞)</em></li>
+            <li><span class="bt bt-g">간선</span><b>153</b><em>서울특별시보라매병원</em></li>
+            <li><span class="bt bt-j">지선</span><b>5516</b><em>서울특별시보라매병원</em></li>
+            <li><span class="bt bt-j">지선</span><b>5525</b><em>서울특별시보라매병원</em></li>
+            <li><span class="bt bt-m">마을</span><b>동작05</b><em>서울특별시보라매병원</em></li></ul>
+        </div>
+        <div class="tab-body acc-car" data-panel="access" hidden>
+          <p class="car-name">전문건설회관빌딩 주차장 입구</p>
+          <div class="car-row"><span>서울 동작구 보라매로5길 15</span>
+            <button class="cp-btn2" type="button" id="parkCopy" aria-label="주차장 주소 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>복사</button></div>
+          <p class="car-note">내비게이션에 ‘전문건설회관 주차장 입구’ 또는<br>위 주소를 검색하세요.</p>
         </div>
       </div>
     </div>
@@ -625,7 +645,7 @@
 
   <section class="rsvp-sec">
     <h2>참석 여부 확인</h2>
-    <p class="lead">소중한 분들께 부족함 없는 자리를 마련하고자 합니다.<br>번거로우시겠지만 참석 의사를 전달 부탁드립니다.</p>
+    <p class="lead rsvp-lead">소중한 시간을 내어 결혼식에<br>참석해주시는 모든 분들께 감사드립니다.<br><br><span class="nw">소중한 분들께 부족함 없는 자리를</span> <span class="nw">마련하고자 하오니</span><br>참석 여부를 회신해 주시면<br>더욱 감사하겠습니다.</p>
     <button class="pill" type="button" id="rsvpOpen2">참석 의사 전달하기</button>
     <button type="button" id="rsvpOpen" hidden></button>
     <div class="gb-modal rv-modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
@@ -834,10 +854,11 @@ async function copy(text){
       l.style.fontSize=Math.max(10,Math.min(mx,inner/(l.dataset.text.length*f)))+'px';});
   };
   const fit=()=>{
+    stage.style.setProperty('--W',Math.min(ov.clientWidth,430)+'px');   // 실제 보이는 폭 기준 (100vw는 기기에 따라 더 넓게 잡힘)
     const top=probe.offsetHeight+16;                         // 노치/상단바 + 여유
     const room=win.clientHeight-top;
     const saved=lines.map(l=>l.textContent);lines.forEach(l=>l.textContent=l.dataset.text);   // 다 찍힌 상태로 재기
-    let pw=76;                                               // 롤러 폭(화면의 ~79%)보다 살짝 좁게
+    let pw=70;                                               // 롤러 폭(화면의 ~73%)보다 살짝 좁게
     for(let k=0;k<6;k++){
       paper.style.setProperty('--pw',pw+'%');fitText();
       const h=paper.offsetHeight;if(h<=room)break;
@@ -913,7 +934,7 @@ async function copy(text){
   $('#calBody').innerHTML=html+'</tr>';
   const today=new Date();today.setHours(0,0,0,0);
   const diff=Math.round((new Date(y,m,day)-today)/86400000);
-  $('#dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':'';
+  const dd=$('#dday');if(dd)dd.textContent=diff>0?'D-'+diff:diff===0?'D-DAY':'';   // D-숫자 줄은 삭제함(카운트다운만 남김)
 })();
 /* 카운트다운: 예식 시각(한국 시간 2027-06-05 11:30)까지 1초마다 */
 (function(){
@@ -1010,6 +1031,9 @@ async function copy(text){
     else toast('올리지 못했습니다. 잠시 후 다시 시도해주세요');
   };
 })();
+
+/* 자차: 주차장 주소 복사 */
+(function(){const b=$('#parkCopy');if(b)b.onclick=()=>copy('서울 동작구 보라매로5길 15');})();
 
 /* 신랑 신부 소개 사진 */
 (function(){
