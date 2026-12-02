@@ -443,6 +443,14 @@
   .info .tabs{justify-content:center}
   .tab-body li+li{margin-top:6px}
   .sketch-map figcaption{text-align:center}
+  /* 카카오맵(실제 지도). 불러오기 성공하면 손그림 약도 대신 보임 */
+  .kmap-wrap{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#EDEBE3}
+  .kmap{width:100%;aspect-ratio:4/3}
+  .kmap-lock{position:absolute;right:8px;bottom:8px;z-index:3;font:inherit;font-size:13px;color:#333;background:rgba(255,255,255,.94);
+    border:1px solid rgba(0,0,0,.12);border-radius:16px;padding:5px 12px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
+  .kmap-lock.on{background:#333;color:#fff;border-color:#333}
+  .kmap-pin{position:relative;bottom:46px;background:#fff;color:#333;font-size:13px;font-weight:700;padding:5px 10px;border-radius:14px;
+    box-shadow:0 1px 5px rgba(0,0,0,.2);white-space:nowrap;font-family:'Gowun Batang',serif}
 
   /* ── 방명록 (구글 시트) ── */
   .guestbook .lead{margin-bottom:34px}
@@ -534,6 +542,10 @@
       </div>
       <div class="info-block">
         <div class="info-h">MAP <span class="lk"><button type="button" id="navNaver">네이버</button> · <button type="button" id="navKakaoMap">카카오</button></span></div>
+        <div class="kmap-wrap" id="kmapWrap" hidden>
+          <div class="kmap" id="kmap" aria-label="카카오맵: 플로렌스 보라매 위치"></div>
+          <button type="button" class="kmap-lock" id="kmapLock">지도 움직이기</button>
+        </div>
         <figure class="sketch-map" aria-label="약도: 신림선 보라매병원역 2번 출구 바로 앞, 보라매공원 동쪽">
       <svg viewBox="0 0 360 300" role="img">
         <defs>
@@ -959,6 +971,41 @@ async function copy(text){
   $('#navNaver').onclick=()=>window.open('https://map.naver.com/p/search/'+enc(V.placeName),'_blank');
   $('#navKakaoMap').onclick=()=>window.open('https://place.map.kakao.com/'+V.kakaoPlaceId,'_blank');
   $('#addrCopy').onclick=()=>copy(V.address+' 전문건설회관 29층');
+  /* 카카오맵: 성공하면 약도 대신 실제 지도. 실패(도메인 미등록·카카오맵 사용설정 OFF 등)하면 손그림 약도 그대로 */
+  (function(){
+    if(!CONFIG.kakaoKey)return;
+    const wrap=$('#kmapWrap'),box=$('#kmap'),lock=$('#kmapLock'),sketch=document.querySelector('.sketch-map');
+    let started=false;
+    const start=()=>{
+      if(started)return;started=true;
+      const sc=document.createElement('script');
+      sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+CONFIG.kakaoKey+'&autoload=false&libraries=services';
+      sc.onload=()=>{if(!window.kakao||!kakao.maps||!kakao.maps.load)return;kakao.maps.load(draw);};
+      document.head.appendChild(sc);
+    };
+    const draw=()=>{
+      const M=kakao.maps;
+      wrap.hidden=false;
+      const map=new M.Map(box,{center:new M.LatLng(V.lat,V.lng),level:3});
+      map.setDraggable(false);map.setZoomable(false);       // 처음엔 고정: 페이지 스크롤하다 지도가 끌려가지 않게
+      map.addControl(new M.ZoomControl(),M.ControlPosition.RIGHT);
+      const put=pos=>{
+        map.setCenter(pos);
+        const mk=new M.Marker({position:pos,map});
+        M.event.addListener(mk,'click',()=>window.open('https://place.map.kakao.com/'+V.kakaoPlaceId,'_blank'));
+        new M.CustomOverlay({position:pos,content:'<div class="kmap-pin">플로렌스 보라매</div>',yAnchor:1,map});
+      };
+      try{new M.services.Geocoder().addressSearch(V.address,(r,st)=>{put(st===M.services.Status.OK&&r[0]?new M.LatLng(+r[0].y,+r[0].x):new M.LatLng(V.lat,V.lng));});}
+      catch(e){put(new M.LatLng(V.lat,V.lng));}
+      if(sketch)sketch.hidden=true;
+      lock.onclick=()=>{const on=!lock.classList.contains('on');lock.classList.toggle('on',on);
+        map.setDraggable(on);map.setZoomable(on);lock.textContent=on?'지도 고정하기':'지도 움직이기';};
+      addEventListener('resize',()=>{const c=map.getCenter();map.relayout();map.setCenter(c);});
+    };
+    // 지도 근처까지 스크롤했을 때 불러오기(첫 화면 빨리 뜨게)
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start();}},{rootMargin:'600px'});io.observe(sketch||wrap);}
+    else start();
+  })();
   document.querySelectorAll('[data-tabs]').forEach(t=>{
     const panels=[...t.parentNode.querySelectorAll('[data-panel="'+t.dataset.tabs+'"]')];
     t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));panels.forEach((p,i)=>p.hidden=i!==+b.dataset.t);});
