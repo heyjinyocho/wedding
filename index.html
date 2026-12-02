@@ -404,7 +404,7 @@
 
   .gb-sheet,.toast{--text:#333;--ink:#1A1A1A;--muted:#66655E;--accent:#899B76;--accent-text:#5C6D49;--accent-strong:#63744F;--line:#E4E0D2;
     --box-line:#D3DBC8;--box-head:#EDF1E7;--box-bg:#FBFCF8;--box-shadow:0 1px 2px rgba(45,45,30,.05),0 4px 12px rgba(45,45,30,.06);--fs:16px;color:var(--text);font-size:16px}
-  .toast{color:#fff;font-size:15px;line-height:1.5}   /* 위 묶음 규칙이 글씨를 배경과 같은 #333으로 덮어서 안 보이던 문제 */
+  .toast{color:#fff;font-size:15px;line-height:1.5;white-space:nowrap;max-width:92vw;padding:12px 18px;overflow:hidden}   /* 위 묶음 규칙이 글씨를 배경과 같은 #333으로 덮어서 안 보이던 문제 */
   .gb-sheet{background:#F7F5ED}
   .rsvp-open{display:none}
   /* ── 참석 의사 창 (posy 템플릿 RSVP 모양) ── */
@@ -825,7 +825,9 @@ const CONFIG = {
 };
 
 const $ = s => document.querySelector(s);
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800);}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  let fs=15;t.style.fontSize=fs+'px';while(t.scrollWidth>t.clientWidth&&fs>9){fs-=.5;t.style.fontSize=fs+'px';}   // 어느 폰에서도 한 줄: 넘치면 글씨를 줄임
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800);}
 async function copy(text){
   try{await navigator.clipboard.writeText(text);}
   catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
@@ -1277,7 +1279,7 @@ $('#kakaoShare').onclick=async()=>{
       buttons:[{title:'청첩장 보기',link}]       // 게스트스냅은 별도 QR로 안내 (사용자 결정)
     });
   }catch(e){
-    await copy(url);toast('카카오톡 공유를 불러오지 못해 링크를 복사했어요. 카카오톡에 붙여넣어 주세요');
+    await copy(url);toast('공유를 못 불러와 링크를 복사했어요');
   }
 };
 
