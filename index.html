@@ -169,16 +169,35 @@
   .rsvp-sec .pill{margin-top:56px}
   /* ── 게스트 스냅 ── */
   .snap-sec{padding-top:120px}
-  .snap-form{display:flex;flex-direction:column;gap:12px;text-align:left}
-  .snap-form #snapName{width:100%;font:inherit;font-size:16px;color:#333;background:#fff;border:1px solid var(--box-line);border-radius:8px;padding:12px 14px}
-  .snap-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;border:1.5px dashed #A9B79A;border-radius:10px;background:#FBFCF8;color:#5C6D49;font-weight:700;cursor:pointer;text-align:center}
-  .snap-pick small{font-weight:400;font-size:14px;color:#66655E}
-  .snap-preview{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-  .snap-preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
-  .snap-preview .more{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:4px;background:#EDF1E7;color:#5C6D49;font-size:14px}
-  .snap-bar{height:6px;border-radius:3px;background:#E4E0D2;overflow:hidden}
-  .snap-bar i{display:block;height:100%;width:0;background:#63744F;transition:width .25s}
-  .snap-note{font-size:14px;color:#66655E;text-align:center}
+  /* 업로드 창: 가운데 카드 (참고 이미지) */
+  .snap-modal{position:fixed;inset:0;z-index:70;background:rgba(30,32,24,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+  .snap-card{position:relative;width:100%;max-width:380px;max-height:92vh;overflow-y:auto;background:#FFFFFF;border-radius:14px;padding:26px 22px 28px;
+    text-align:center;color:#333;font-family:'Gowun Batang',serif;animation:gbUp .25s ease;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .snap-x{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;background:none;cursor:pointer}
+  .snap-x::before,.snap-x::after{content:'';position:absolute;left:9px;top:15px;width:14px;height:1.4px;background:#777;transform:rotate(45deg)}
+  .snap-x::after{transform:rotate(-45deg)}
+  .snap-tag{display:inline-block;padding:3px 12px;border-radius:999px;background:#EEEDEA;font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;letter-spacing:2px;color:#888}
+  .snap-card h3{margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:#222;letter-spacing:.01em}
+  .snap-sub{margin-top:10px;font-size:13px;line-height:1.85;color:#8A8A85}
+  .snap-rule{margin:20px -4px 0;padding:14px 0;border-top:1px solid #EDEBE6;border-bottom:1px solid #EDEBE6;font-size:11.5px;line-height:1.8;color:#333;letter-spacing:-.03em;word-break:keep-all;white-space:nowrap}
+  @media (max-width:389px){.snap-rule{white-space:normal;font-size:12px}}
+  .snap-label{display:block;text-align:left;margin-top:22px;font-size:12px;color:#8A8A85}
+  #snapName{display:block;width:100%;height:42px;margin-top:8px;padding:0 12px;font:inherit;font-size:16px;color:#333;background:#F5F3EC;border:1px solid #E4E0D4;border-radius:4px;outline:none}
+  #snapName:focus{border-color:#B9B3A3}
+  .snap-pick{display:flex;align-items:center;justify-content:center;margin-top:22px;height:48px;border:1px dashed #BDB8AC;border-radius:10px;font-size:15px;color:#444;cursor:pointer}
+  .snap-pick:active{background:#FAF8F3}
+  .snap-count{margin-top:16px;font-size:12.5px;color:#8A8A85}
+  .snap-preview{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+  .snap-preview:empty{display:none}
+  .snap-preview .th{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;background:#EEEDEA}
+  .snap-preview .th img,.snap-preview .th video{width:100%;height:100%;object-fit:cover;display:block}
+  .snap-preview .th b{position:absolute;right:3px;bottom:3px;font:700 9px/1 -apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 4px;border-radius:3px}
+  .snap-preview .more{display:flex;align-items:center;justify-content:center;font-size:13px;color:#777}
+  .snap-bar{height:5px;margin-top:16px;border-radius:3px;background:#EEEDEA;overflow:hidden}
+  .snap-bar i{display:block;height:100%;width:0;background:#8A9478;transition:width .2s}
+  .snap-send{display:block;margin:26px auto 0;min-width:170px;height:44px;padding:0 26px;border-radius:999px;border:1px solid #DAD7CF;
+    background:linear-gradient(#FAFAF8,#ECEBE7);box-shadow:0 2px 6px rgba(0,0,0,.08);font:inherit;font-size:15px;color:#333;cursor:pointer}
+  .snap-send:disabled{opacity:.6;cursor:default}
   /* ── Our Moments: 포토북 (큰 사진 + 좌우 스크롤 썸네일) ── */
   .moments{padding-top:120px}
   .h2-en{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;letter-spacing:.08em}
@@ -661,18 +680,21 @@
     <h2>게스트 스냅</h2>
     <p class="lead">신랑•신부에게 카메라에 담긴<br>오늘의 장면을 나눠주세요.</p>
     <button class="pill" type="button" id="snapOpen" style="margin-top:34px">사진 올리기</button>
-    <div class="gb-modal" id="snapModal" role="dialog" aria-modal="true" aria-labelledby="snapTitle" hidden>
-      <div class="gb-sheet">
-        <div class="gb-sheet-head"><h3 id="snapTitle">사진 올리기</h3><button type="button" class="gb-x" data-close aria-label="닫기"></button></div>
-        <div class="snap-form">
-          <input id="snapName" maxlength="20" placeholder="보내는 분 (선택)" autocomplete="name">
-          <label class="snap-pick" for="snapFiles"><span id="snapPickText">사진 선택하기</span><small>여러 장 한 번에 고를 수 있어요</small></label>
-          <input id="snapFiles" type="file" accept="image/*" multiple hidden>
-          <div class="snap-preview" id="snapPreview"></div>
-          <div class="snap-bar" id="snapBar" hidden><i id="snapFill"></i></div>
-          <button class="btn fill" type="button" id="snapSend" disabled>올리기</button>
-          <p class="snap-note">보내주신 사진은 신랑·신부만 볼 수 있어요.</p>
-        </div>
+    <div class="snap-modal" id="snapModal" role="dialog" aria-modal="true" aria-labelledby="snapTitle" hidden>
+      <div class="snap-card">
+        <button type="button" class="snap-x" data-close aria-label="닫기"></button>
+        <span class="snap-tag">PHOTO</span>
+        <h3 id="snapTitle">Guest Snap</h3>
+        <p class="snap-sub">함께해 주신 순간을 사진으로 남겨주세요.<br>신랑·신부에게 소중한 선물이 됩니다.</p>
+        <p class="snap-rule">사진과 영상을 합해 한 번에 최대 70개까지 올릴 수 있습니다.<br>사진 JPG·PNG·WEBP / 영상 MP4·MOV (최대 5개, 개당 1000MB)</p>
+        <label class="snap-label" for="snapName">성함</label>
+        <input id="snapName" maxlength="20" autocomplete="name">
+        <label class="snap-pick" for="snapFiles">＋ &nbsp;사진·영상 선택</label>
+        <input id="snapFiles" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,.heic,.mov,.mp4" multiple hidden>
+        <p class="snap-count" id="snapCount">선택한 파일이 없어요.</p>
+        <div class="snap-preview" id="snapPreview"></div>
+        <div class="snap-bar" id="snapBar" hidden><i id="snapFill"></i></div>
+        <button class="snap-send" type="button" id="snapSend">사진·영상 업로드</button>
       </div>
     </div>
   </section>
@@ -902,51 +924,62 @@ async function copy(text){
     t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));panels.forEach((p,i)=>p.hidden=i!==+b.dataset.t);});
   });
 })();
-/* 게스트 스냅: 사진 → Apps Script → 구글 드라이브 폴더 (한 장씩 차례로) */
+/* 게스트 스냅: 사진·영상 → 구글 드라이브 'wedding<3 › 게스트 스냅'
+   파일마다 Apps Script에 '직접 업로드 주소'를 받아 → 폰에서 드라이브로 바로 PUT (영상 1000MB까지)
+   주소를 못 받으면(예: 예전 스크립트) 20MB 이하 사진만 예전 방식(base64)으로 보냄 */
 (function(){
   const API=CONFIG.rsvpSheetUrl,m=$('#snapModal');if(!m)return;
-  const input=$('#snapFiles'),send=$('#snapSend'),prev=$('#snapPreview'),bar=$('#snapBar'),fill=$('#snapFill');
-  let files=[];
+  const MAX_ALL=70,MAX_VID=5,VID_MAX=1000*1024*1024,IMG_MAX=50*1024*1024;
+  const input=$('#snapFiles'),send=$('#snapSend'),prev=$('#snapPreview'),bar=$('#snapBar'),fill=$('#snapFill'),cnt=$('#snapCount');
+  let files=[],busy=false;
+  const isVid=f=>/^video\//.test(f.type)||/\.(mov|mp4)$/i.test(f.name);
+  const mimeOf=f=>f.type||(/\.mov$/i.test(f.name)?'video/quicktime':/\.mp4$/i.test(f.name)?'video/mp4':/\.hei[cf]$/i.test(f.name)?'image/heic':'image/jpeg');
+  const mb=n=>(n/1048576).toFixed(n<10485760?1:0)+'MB';
   const open=()=>{m.hidden=false;document.body.style.overflow='hidden';};
-  const close=()=>{if(send.dataset.busy)return;m.hidden=true;document.body.style.overflow='';};
+  const close=()=>{if(busy)return;m.hidden=true;document.body.style.overflow='';};
   $('#snapOpen').onclick=open;
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))close();});
+  const render=()=>{
+    const v=files.filter(isVid).length,p=files.length-v;
+    cnt.textContent=files.length?'사진 '+p+'장'+(v?' · 영상 '+v+'개':'')+' 선택됨':'선택한 파일이 없어요.';
+    prev.innerHTML=files.slice(0,9).map(f=>'<div class="th">'+(isVid(f)?'<video src="'+URL.createObjectURL(f)+'#t=0.1" muted playsinline preload="metadata"></video><b>▶</b>':'<img src="'+URL.createObjectURL(f)+'" alt="">')+'</div>').join('')
+      +(files.length>9?'<div class="th more">+'+(files.length-9)+'</div>':'');
+  };
   input.onchange=()=>{
-    files=[...input.files].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name)).slice(0,30);
-    if(input.files.length>30)toast('한 번에 30장까지 올릴 수 있어요');
-    $('#snapPickText').textContent=files.length?files.length+'장 선택됨 (다시 고르기)':'사진 선택하기';
-    prev.innerHTML=files.slice(0,9).map(f=>'<img src="'+URL.createObjectURL(f)+'" alt="">').join('')+(files.length>9?'<div class="more">+'+(files.length-9)+'</div>':'');
-    send.disabled=!files.length;
+    let pick=[...input.files],msg='';
+    pick=pick.filter(f=>{const ok=/^(image|video)\//.test(f.type)||/\.(heic|heif|mov|mp4)$/i.test(f.name);if(!ok)msg='사진·영상 파일만 올릴 수 있어요';return ok;});
+    pick=pick.filter(f=>{if(isVid(f)&&f.size>VID_MAX){msg='1000MB가 넘는 영상은 뺐어요';return false;}if(!isVid(f)&&f.size>IMG_MAX){msg='50MB가 넘는 사진은 뺐어요';return false;}return true;});
+    const vids=pick.filter(isVid);if(vids.length>MAX_VID){msg='영상은 한 번에 5개까지 올릴 수 있어요';const keep=new Set(vids.slice(0,MAX_VID));pick=pick.filter(f=>!isVid(f)||keep.has(f));}
+    if(pick.length>MAX_ALL){msg='한 번에 최대 70개까지 올릴 수 있어요';pick=pick.slice(0,MAX_ALL);}
+    files=pick;render();if(msg)toast(msg);
   };
-  // 너무 큰 사진(8MB 넘음)은 긴 변 3000px JPEG로 줄여서 보냄. 나머지는 원본 그대로
-  const toBase64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b);});
-  const prepare=async f=>{
-    if(f.size<=8*1024*1024||!/^image\/(jpeg|png|webp)$/.test(f.type))return {blob:f,mime:f.type||'image/heic',name:f.name};
-    try{
-      const bmp=await createImageBitmap(f),k=Math.min(1,3000/Math.max(bmp.width,bmp.height));
-      const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return {blob,mime:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'};
-    }catch(e){return {blob:f,mime:f.type,name:f.name};}
-  };
+  const post=o=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
+  const put=(url,f,onp)=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('PUT',url);x.setRequestHeader('Content-Type',mimeOf(f));
+    x.upload.onprogress=e=>{if(e.lengthComputable)onp(e.loaded/e.total);};x.onload=()=>x.status>=200&&x.status<300?res():rej(x.status);x.onerror=()=>rej(0);x.send(f);});
+  const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f);});
   send.onclick=async()=>{
-    if(!files.length||send.dataset.busy)return;
+    if(busy)return;
+    const name=$('#snapName').value.trim();
+    if(!name){toast('성함을 입력해 주세요');$('#snapName').focus();return;}
+    if(!files.length){toast('사진·영상을 선택해 주세요');return;}
     if(!API){toast('아직 연결되지 않았습니다');return;}
-    send.dataset.busy='1';send.disabled=true;bar.hidden=false;fill.style.width='0';
-    const name=$('#snapName').value.trim();let ok=0,fail=0;
+    busy=true;send.disabled=true;bar.hidden=false;fill.style.width='0';
+    const total=files.reduce((a,f)=>a+f.size,0);let doneBytes=0,ok=0,fail=0;
     for(let i=0;i<files.length;i++){
-      send.textContent='올리는 중… '+(i+1)+' / '+files.length;
+      const f=files[i];send.textContent='올리는 중 '+(i+1)+' / '+files.length;
+      const step=r=>{fill.style.width=((doneBytes+f.size*r)/total*100)+'%';};
       try{
-        const p=await prepare(files[i]);
-        const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-          body:JSON.stringify({kind:'snap',name,filename:p.name,mime:p.mime,data:await toBase64(p.blob)})});
-        const j=await r.json();j.ok?ok++:fail++;
+        const s=await post({kind:'snapSession',name,filename:f.name,mime:mimeOf(f),size:f.size,origin:location.origin});
+        if(s.ok&&s.url){await put(s.url,f,step);ok++;}
+        else if(!isVid(f)&&f.size<=20*1024*1024){const j=await post({kind:'snap',name,filename:f.name,mime:mimeOf(f),data:await b64(f)});j.ok?ok++:fail++;}
+        else fail++;
       }catch(e){fail++;}
-      fill.style.width=((i+1)/files.length*100)+'%';
+      doneBytes+=f.size;step(0);
     }
-    delete send.dataset.busy;send.textContent='올리기';bar.hidden=true;
-    if(ok){if(typeof confetti==='function')confetti();toast(ok+'장 보내주셔서 감사합니다!'+(fail?' ('+fail+'장 실패)':''));
-      files=[];input.value='';prev.innerHTML='';$('#snapPickText').textContent='사진 선택하기';close();}
-    else{send.disabled=false;toast('올리지 못했습니다. 잠시 후 다시 시도해주세요');}
+    busy=false;send.disabled=false;send.textContent='사진·영상 업로드';bar.hidden=true;
+    if(ok){if(typeof confetti==='function')confetti();toast(ok+'개 보내주셔서 감사합니다!'+(fail?' ('+fail+'개 실패)':''));
+      files=[];input.value='';render();close();}
+    else toast('올리지 못했습니다. 잠시 후 다시 시도해주세요');
   };
 })();
 
