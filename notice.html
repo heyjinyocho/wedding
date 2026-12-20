@@ -23,7 +23,7 @@
 -->
 <style>
   :root{
-    --paper:#6E8868;
+    --paper:#627C5C;
     --text:#FFFFFF;--ink:#FFFFFF;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.45);
     --accent:#FFFFFF;--accent-text:#FFFFFF;--accent-strong:#F4F0E2;--todo:#F5D1A8;
     --box-line:rgba(255,255,255,.45);--box-head:transparent;--box-bg:transparent;--box-shadow:none;
@@ -102,7 +102,7 @@
   /* ── 커버: 화면 높이, 흐린 사진 + 아래 녹색으로 번짐, 손글씨(위 148), 3:2 사진(위 259, 폭 355, 1px 테) ── */
   .cover{height:100svh;min-height:640px;max-height:945px;padding:0;overflow:hidden}
   .cv-bg{position:absolute;inset:0;background:url(images/cover-bg.jpg) center top/cover no-repeat}
-  .cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(to bottom,rgba(110,136,104,0),rgba(110,136,104,.75) 60%,var(--paper))}
+  .cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(to bottom,rgba(98,124,92,0),rgba(98,124,92,.75) 60%,var(--paper))}
   .cv-script{position:absolute;left:0;right:0;top:15.6%;z-index:2;font-family:'Homemade Apple',cursive;font-size:21px;line-height:1.5;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.2)}
   .cv-frame{position:absolute;left:calc(50% - 177.5px);width:355px;max-width:calc(100% - 36px);top:27.4%;z-index:2;border:1px solid #000;box-shadow:0 6px 22px rgba(0,0,0,.25)}
   @media (max-width:391px){.cv-frame{left:18px;right:18px;width:auto}}
@@ -520,6 +520,7 @@
   .ln,.bt{font-size:13px}
   .cd span{font-size:13px}
   .greet .nw{white-space:nowrap}
+  .gb-lab{font-size:14px;font-weight:700;color:#333;margin:4px 0 -4px}
 </style>
 <link rel="preload" as="image" href="images/typewriter.webp"><link rel="preload" as="image" href="images/polaroid.jpg"><link rel="preload" as="image" href="images/cover.jpg">
 </head>
@@ -533,7 +534,7 @@
       <p class="tw-line" id="twL2" data-text="We're getting married ♥"></p>
     </div></div>
     <div class="tw-keys" aria-hidden="true"><i class="k" data-k="1" style="left:18.2%;top:49.9%"></i><i class="k" data-k="2" style="left:24.4%;top:49.9%"></i><i class="k" data-k="3" style="left:30.8%;top:49.9%"></i><i class="k" data-k="4" style="left:37.3%;top:49.9%"></i><i class="k" data-k="5" style="left:43.7%;top:49.9%"></i><i class="k" data-k="6" style="left:50.1%;top:49.9%"></i><i class="k" data-k="7" style="left:56.5%;top:49.9%"></i><i class="k" data-k="8" style="left:62.9%;top:49.9%"></i><i class="k" data-k="9" style="left:69.3%;top:49.9%"></i><i class="k" data-k="0" style="left:75.6%;top:49.9%"></i><i class="k" data-k="-" style="left:81.9%;top:49.9%"></i><i class="k" data-k="Q" style="left:18.7%;top:57.5%"></i><i class="k" data-k="W" style="left:25.4%;top:57.5%"></i><i class="k" data-k="E" style="left:32.1%;top:57.5%"></i><i class="k" data-k="R" style="left:38.7%;top:57.5%"></i><i class="k" data-k="T" style="left:45.2%;top:57.5%"></i><i class="k" data-k="Y" style="left:52.0%;top:57.5%"></i><i class="k" data-k="U" style="left:58.4%;top:57.5%"></i><i class="k" data-k="I" style="left:64.9%;top:57.5%"></i><i class="k" data-k="O" style="left:71.4%;top:57.5%"></i><i class="k" data-k="P" style="left:77.9%;top:57.5%"></i><i class="k" data-k="½" style="left:84.6%;top:57.5%"></i><i class="k" data-k="A" style="left:17.2%;top:65.2%"></i><i class="k" data-k="S" style="left:24.1%;top:65.2%"></i><i class="k" data-k="D" style="left:31.1%;top:65.2%"></i><i class="k" data-k="F" style="left:37.9%;top:65.2%"></i><i class="k" data-k="G" style="left:44.8%;top:65.2%"></i><i class="k" data-k="H" style="left:51.8%;top:65.2%"></i><i class="k" data-k="J" style="left:58.5%;top:65.2%"></i><i class="k" data-k="K" style="left:65.2%;top:65.2%"></i><i class="k" data-k="L" style="left:72.1%;top:65.2%"></i><i class="k" data-k=";" style="left:78.9%;top:65.2%"></i><i class="k" data-k="&#39;" style="left:85.2%;top:65.2%"></i><i class="k" data-k="Z" style="left:19.7%;top:73.4%"></i><i class="k" data-k="X" style="left:27.0%;top:73.4%"></i><i class="k" data-k="C" style="left:34.1%;top:73.4%"></i><i class="k" data-k="V" style="left:41.1%;top:73.4%"></i><i class="k" data-k="B" style="left:48.2%;top:73.4%"></i><i class="k" data-k="N" style="left:55.2%;top:73.4%"></i><i class="k" data-k="M" style="left:62.2%;top:73.4%"></i><i class="k" data-k="," style="left:69.3%;top:73.4%"></i><i class="k" data-k="." style="left:76.4%;top:73.4%"></i><i class="k" data-k="?" style="left:83.4%;top:73.4%"></i><i class="k sp" data-k=" " style="left:49.6%;top:83.0%"></i></div>
-    <img class="tw-machine" src="images/typewriter.webp" alt="" draggable="false">
+    <img class="tw-machine" src="images/typewriter.webp" width="1000" height="541" alt="" draggable="false">
     <button class="tw-skip" id="twSkip" type="button">바로 청첩장 보기</button>
   </div>
 </div>
@@ -624,7 +625,9 @@
       <div class="gb-sheet">
         <div class="gb-sheet-head"><h3 id="gbWriteTitle">방명록 작성</h3><button type="button" class="gb-x" data-close aria-label="닫기"></button></div>
         <form class="gb-form" id="gbForm">
-          <input id="gbName" maxlength="20" placeholder="이름" autocomplete="name" required>
+          <label class="gb-lab" for="gbName">성함</label>
+          <input id="gbName" maxlength="20" placeholder="이름을 적어주세요" autocomplete="name" required>
+          <label class="gb-lab" for="gbMsg">메시지</label>
           <textarea id="gbMsg" maxlength="300" placeholder="축하 메시지를 남겨주세요" required></textarea>
           <div class="gb-count"><span id="gbCount">0</span> / 300</div>
           <button class="btn fill" type="button" id="gbSubmit">남기기</button>
